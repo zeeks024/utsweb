@@ -1,11 +1,14 @@
-<html>
+<!DOCTYPE html>
+<html lang="id">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>::Data Registrasi::</title>
         <style type="text/css">
             body{
                 display: flex;
                 justify-content: center;
-                align-items: center;
+                align-items: flex-start;
                 min-height: 100vh;
                 background-size: cover;
                 background-image: url("https://cdn.arstechnica.net/wp-content/uploads/2023/06/bliss-update-1440x960.jpg");
@@ -45,14 +48,17 @@
             }
             th, td{
                 padding: 12px;
-                text-align: left;
+                text-align: center;
                 border-bottom: 1px solid #ddd;
             }
             th{
                 background-color: #f8f9fa;
                 font-weight: bold;
                 color: #333;
-                width: 30%;
+            }
+            th:first-child, td:first-child{
+                width: 60px;
+                text-align: center;
             }
             td{
                 color: #666;
@@ -80,13 +86,53 @@
             <h1>Data Registrasi User</h1>
             
             <?php if (isset($_POST['submit'])): ?>
-                <div class="success-message">
-                    Registrasi Berhasil!
-                </div>
+                <?php
+                $umur = isset($_POST['umur']) ? intval($_POST['umur']) : 0;
+                $nama_depan = htmlspecialchars($_POST['nama_depan']);
+                $nama_belakang = htmlspecialchars($_POST['nama_belakang']);
+                $asal_kota = htmlspecialchars($_POST['asal_kota']);
                 
-                <div class="back-button">
-                    <a href="index.html">Kembali ke Form Registrasi</a>
-                </div>
+                if ($umur < 10):
+                ?>
+                    <div style="background-color: #f8d7da; color: #721c24; padding: 15px; margin-bottom: 20px; border: 1px solid #f5c6cb; border-radius: 5px; text-align: center; font-weight: bold;">
+                        <h3>ERROR!</h3> Umur minimal adalah 10 tahun. Anda memasukkan: <?php echo $umur; ?>
+                    </div>
+                    <div class="back-button">
+                        <a href="index.html">Kembali ke Form Registrasi</a>
+                    </div>
+                <?php else: ?>
+                    <div class="success-message">
+                        Registrasi Berhasil!
+                    </div>
+                    
+                    <table>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Lengkap</th>
+                            <th>Umur</th>
+                            <th>Asal Kota</th>
+                        </tr>
+                        <?php
+                        for ($i = 1; $i <= $umur; $i++) {
+                            if ($i % 2 == 0) {
+                                if ($i == 4 || $i == 8) {
+                                    continue;
+                                }
+                                echo "<tr>";
+                                echo "<td>$i</td>";
+                                echo "<td>$nama_depan $nama_belakang</td>";
+                                echo "<td>$umur tahun</td>";
+                                echo "<td>$asal_kota</td>";
+                                echo "</tr>";
+                            }
+                        }
+                        ?>
+                    </table>
+                    
+                    <div class="back-button">
+                        <a href="index.html">Kembali ke Form Registrasi</a>
+                    </div>
+                <?php endif; ?>
             <?php else: ?>
                 <div style="text-align: center; color: #dc3545; padding: 20px;">
                     <h3>Error: Data tidak ditemukan</h3>
